@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block title %}Order Confirmation{% endblock %}
+
+{% block content %}
+<div class="card bg-dark border-success mb-4">
+    <div class="card-header bg-success text-white">
+        <h3 class="mb-0">Order Confirmed!</h3>
+    </div>
+    <div class="card-body text-center py-5">
+        <div class="mb-4">
+            <span class="display-1 text-success">✓</span>
+        </div>
+        <h4 class="mb-3">Thank you for your purchase!</h4>
+        <p class="lead mb-4">Your order #{{ order.id }} has been successfully placed.</p>
+        <div class="card bg-dark border-secondary mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Order Details</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Order ID:</strong> {{ order.id }}</p>
+                <p><strong>Date:</strong> {{ order.date_ordered.strftime('%B %d, %Y') }}</p>
+                <p><strong>Total Amount:</strong> <span class="text-success">${{ order.total_price }}</span></p>
+            </div>
+        </div>
+        <div class="mt-4">
+            <a href="{{ url_for('orders') }}" class="btn btn-outline-light me-2">View All Orders</a>
+            <a href="{{ url_for('home') }}" class="btn btn-success">Continue Shopping</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
