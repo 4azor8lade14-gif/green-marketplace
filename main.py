@@ -333,12 +333,3 @@ def order_confirmation(order_id):
     
     return render_template('order_confirmation.html', order=order)
 
-@app.route('/orders')
-def orders():
-    if 'user_id' not in session:
-        return redirect(url_for('login'))
-    
-    user_orders = Order.query.filter_by(user_id=session['user_id']).order_by(Order.date_ordered.desc()).all()
-    return render_template('orders.html', orders=user_orders)
-
-
