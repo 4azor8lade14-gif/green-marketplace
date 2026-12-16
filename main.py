@@ -316,5 +316,4 @@ def checkout():
         flash('Order completed successfully! Thank you for your purchase.')
         return redirect(url_for('order_confirmation', order_id=order.id))
     
-    total = get_cart_total()
-    return render_template('checkout.html', cart_items=cart_items, total=total)
+   
